@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "ServiceNow Desktop Label Generator",
+  "version": "1.3.0",
+  "description": "Generate printable desktop deployment labels from ServiceNow SCTASK tickets without sending data off-page.",
+  "permissions": ["storage", "cookies", "scripting", "tabs"],
+  "host_permissions": [
+    "https://*.service-now.com/*",
+    "https://*.servicenow.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {},
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.service-now.com/*",
+        "https://*.servicenow.com/*"
+      ],
+      "js": [
+        "gform-bridge.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*.service-now.com/*",
+        "https://*.servicenow.com/*"
+      ],
+      "js": [
+        "qrcode.js",
+        "content.js"
+      ],
+      "css": [
+        "label.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

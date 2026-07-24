@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bulk Desktop Labels</title>
+  <link rel="stylesheet" href="bulk.css">
+</head>
+<body>
+  <div class="bulk-container">
+    <div class="bulk-header">
+      <div>
+        <h1>Bulk Desktop Label Generator</h1>
+        <p class="bulk-subtitle">Paste SCTASK numbers below (one per line, or comma/space separated). You must be logged into ServiceNow in another tab.</p>
+      </div>
+      <a href="#" id="settings-link" class="settings-link" title="Change ServiceNow URL">⚙️ Settings</a>
+    </div>
+
+    <div class="bulk-input-section">
+      <label for="ticket-input">SCTASK Numbers:</label>
+      <textarea id="ticket-input" rows="6" placeholder="SCTASK0171303&#10;SCTASK0171304&#10;SCTASK0171305"></textarea>
+      <div class="bulk-actions">
+        <button id="fetch-btn" type="button">Fetch &amp; Generate Labels</button>
+        <button id="print-btn" type="button" disabled>Print All Labels</button>
+        <button id="clear-btn" type="button">Clear</button>
+      </div>
+    </div>
+
+    <div id="status" class="bulk-status" hidden></div>
+    <div id="error" class="bulk-error" hidden></div>
+
+    <div id="labels-container" class="labels-container"></div>
+  </div>
+
+  <script src="qrcode.js"></script>
+  <script src="bulk.js"></script>
+</body>
+</html>

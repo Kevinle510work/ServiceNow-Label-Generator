@@ -1,0 +1,395 @@
+/* ─── Bulk Label Generator Styles ────────────────────────── */
+/* Label size: Brother QL-820NWB — 3.9in x 2.4in (landscape) */
+
+:root {
+  --label-width: 3.9in;
+  --label-height: 2.4in;
+  --label-bg: #f1d8a8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f3f4f6;
+  color: #1f2937;
+  padding: 24px;
+}
+
+/* ─── Container ──────────────────────────────────────────── */
+.bulk-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.bulk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.bulk-subtitle {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.settings-link {
+  font-size: 13px;
+  color: #6b7280;
+  text-decoration: none;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.settings-link:hover {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+/* ─── Input Section ──────────────────────────────────────── */
+.bulk-input-section {
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.bulk-input-section > label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.bulk-input-section textarea {
+  width: 100%;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 14px;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+
+.bulk-input-section textarea:focus {
+  outline: 2px solid #2d6cdf;
+  border-color: #2d6cdf;
+}
+
+.bulk-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bulk-actions button {
+  padding: 10px 20px;
+  font: 700 14px/1 Arial, Helvetica, sans-serif;
+  border-radius: 6px;
+  border: 1px solid #1f2937;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.bulk-actions button:first-child {
+  background: #111827;
+  color: #fff;
+}
+
+.bulk-actions button:first-child:hover {
+  background: #000;
+}
+
+.bulk-actions button:first-child:disabled {
+  background: #9ca3af;
+  cursor: wait;
+}
+
+.bulk-actions button:nth-child(2) {
+  background: #2d6cdf;
+  color: #fff;
+  border-color: #2d6cdf;
+}
+
+.bulk-actions button:nth-child(2):hover {
+  background: #1e5bc6;
+}
+
+.bulk-actions button:nth-child(2):disabled {
+  background: #9ca3af;
+  border-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.bulk-actions button:nth-child(3) {
+  background: #fff;
+  color: #1f2937;
+}
+
+.bulk-actions button:nth-child(3):hover {
+  background: #f3f4f6;
+}
+
+/* ─── Status / Error ──────────────────────────────────────── */
+.bulk-status {
+  padding: 10px 14px;
+  background: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0c4a6e;
+  margin-bottom: 16px;
+}
+
+.bulk-error {
+  padding: 10px 14px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #991b1b;
+  margin-bottom: 16px;
+}
+
+/* ─── Labels Container ────────────────────────────────────── */
+.labels-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* ─── Label Card (form + preview side by side) ────────────── */
+.label-card {
+  display: flex;
+  gap: 20px;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 16px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.label-card-form {
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label-card-form h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.label-card-form label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.label-card-form input,
+.label-card-form select {
+  flex: 1;
+  min-height: 30px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font: 13px Arial, Helvetica, sans-serif;
+}
+
+.label-card-form input:focus,
+.label-card-form select:focus {
+  outline: 2px solid #2d6cdf;
+  border-color: #2d6cdf;
+}
+
+.refresh-preview-btn {
+  margin-top: 4px;
+  padding: 6px 12px;
+  font: 600 12px/1 Arial, Helvetica, sans-serif;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #f9fafb;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.refresh-preview-btn:hover {
+  background: #e5e7eb;
+}
+
+.label-card-preview {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ─── Label (Brother QL-820NWB: 2.4in x 3.9in) ──────────── */
+/* On screen: fixed height for landscape preview.
+   At print: forced to exact 3.9 x 2.4 in. */
+.sdlg-label {
+  width: var(--label-width);
+  height: var(--label-height);
+  background: var(--label-bg);
+  border: 1px solid #b08c50;
+  border-radius: 4px;
+  padding: 0.1in 0.12in 0.08in;
+  font: 11pt/1.25 Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 3px;
+  overflow: hidden;
+  color: #000;
+}
+
+.sdlg-label-top {
+  display: flex;
+  gap: 6px;
+}
+
+.sdlg-label-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.sdlg-ticket {
+  font-size: 14pt;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.sdlg-os-line,
+.sdlg-model-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11pt;
+}
+
+.sdlg-qr {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+}
+
+.sdlg-qr svg {
+  width: 64px;
+  height: 64px;
+}
+
+.sdlg-qr-empty {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #999;
+  border: 1px dashed #ccc;
+  border-radius: 2px;
+  text-align: center;
+}
+
+.sdlg-center-lines {
+  font-size: 11pt;
+  text-align: center;
+  padding: 2px 0;
+}
+
+.sdlg-deployment-title {
+  font-size: 13pt;
+  font-weight: 800;
+  font-style: italic;
+  text-decoration: underline;
+  text-align: center;
+}
+
+.sdlg-bottom-line {
+  font-size: 10pt;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.sdlg-bottom-line u {
+  font-weight: 700;
+}
+
+/* ─── Print Styles — Brother QL-820NWB (2.4in x 3.9in) ──── */
+@media print {
+  @page {
+    size: 3.9in 2.4in;
+    margin: 0;
+  }
+
+  body {
+    background: #fff;
+    padding: 0;
+    margin: 0;
+  }
+
+  .bulk-container > *:not(.labels-container) {
+    display: none !important;
+  }
+
+  .labels-container {
+    display: block;
+    gap: 0;
+  }
+
+  .label-card {
+    display: block;
+    border: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .label-card:last-child {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .label-card-form {
+    display: none !important;
+  }
+
+  .label-card-preview {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sdlg-label {
+    width: 3.9in;
+    height: 2.4in;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
